@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear View Inspection</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+      />
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <!-- PayPal SDK -->
+    <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD"></script>
+    <style>
+/* Global Styles */
+:root {
+    --primary-color: #3b82f6;
+    --secondary-color: #0b1120;
+    --text-color: #1f2937;
+    --light-bg: #f8f9fa;
+    --white: #ffffff;
+    --border-color: #e0e0e0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--white);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Navbar */
+.navbar {
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 0;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    display: flex;
+    gap: 5px;
+}
+
+.logo-text-blue {
+    color: #3b82f6;
+}
+
+.logo-text-black {
+    color: #0b1120;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    font-weight: 500;
+    color: #0b1120;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #3b82f6;
+}
+
+.mobile-menu-btn {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #0b1120;
+}
+
+/* Image Fixes to prevent unwanted zoom */
+.hero-image img, 
+.service-info img, 
+.about-image img, 
+.why-image img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.hero-image img:hover, 
+.service-info img:hover, 
+.about-image img:hover, 
+.why-image img:hover {
+    transform: scale(1.02); /* Minimal zoom on hover */
+}
+
+.service-info, .about-image, .why-image {
+    overflow: hidden; /* Prevent image overflow */
+}
+
+/* Hero Section */
+.hero {
+    background: #f8f9fa;
+    padding: 80px 0;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #0b1120;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: #4b5563;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.btn-primary {
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid #3b82f6;
+    color: #3b82f6;
+}
+
+.btn-secondary:hover {
+    background: #3b82f6;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Report Section */
+.report-section {
+    background: #ffffff;
+    animation: fadeInUp 1s;
+    padding: 10px 0;
+
+}
+
+.report-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.service-info {
+    flex: 1;
+}
+
+.report-form-wrapper {
+    flex: 1 1;
+    width: 100vw;
+    justify-content: center;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.btn-submit {
+    width: 100%;
+    background: #3b82f6;
+    color: #ffffff;
+    padding: 14px;
+    margin-top: 10px;
+}
+
+/* Global Service */
+.global-service {
+    text-align: center;
+    padding: 80px 0;
+    background: #f8f9fa;
+}
+
+.flags-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.flag-item img {
+    width: 80px;
+    height: auto;
+    margin-bottom: 15px;
+    transition: transform 0.3s;
+}
+
+.flag-item:hover img {
+    transform: scale(1.1);
+}
+
+/* History Cards */
+.history-cards {
+    display: flex;
+    gap: 25px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    min-width: 300px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Pricing Card */
+.pricing-section {
+    padding: 100px 0;
+    text-align: center;
+    background: #f8f9fa;
+}
+
+.pricing-card {
+    max-width: 450px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+}
+
+.price {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #3b82f6;
+    margin: 25px 0;
+}
+
+.pricing-card ul {
+    text-align: left;
+    margin-top: 30px;
+}
+
+.pricing-card li {
+    margin-bottom: 15px;
+    color: #4b5563;
+}
+
+/* Contact Section */
+.contact-section {
+    padding: 100px 0;
+}
+
+.contact-container {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+}
+
+.contact-info {
+    flex: 1;
+}
+
+.contact-form-wrapper {
+    flex: 1;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+}
+
+/* Footer */
+footer {
+    background: #0b1120;
+    color: #94a3b8;
+    padding: 80px 0 40px;
+    text-align: center;
+}
+
+footer h2 {
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    .mobile-menu-btn {
+        display: block;
+    }
+    .hero-container, .report-container, .contact-container {
+        flex-direction: column;
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+/* Animations Overrides */
+.animate__animated {
+    animation-duration: 0.8s;
+}
+
+.animate__delay-1s {
+    animation-delay: 0.3s;
+}
+
+.animate__delay-2s {
+    animation-delay: 0.6s;
+}
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="logo">
+                <span class="logo-text-blue">Clear View</span>
+                <span class="logo-text-black">Inspection</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#history">History</a></li>
+                <li><a href="#why">Why Us</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu-btn">☰</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-container">
+            <div class="hero-content animate__animated animate__fadeInLeft">
+                <h1 class="animate__animated animate__fadeInDown animate__delay-1s">Get a Clear Picture Before You Buy</h1>
+                <p class="animate__animated animate__fadeInUp animate__delay-1s">Protect yourself from buying a used car with hidden problems. Our comprehensive inspections give you the information you need to make a confident decision.</p>
+                <div class="hero-buttons animate__animated animate__zoomIn animate__delay-2s">
+                    <a href="#report" class="btn btn-primary">Get Report</a>
+                    <a href="#about" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-image animate__animated animate__fadeInRight animate__delay-1s">
+                <img src="https://www.truekinspection.com/_next/image?url=%2FcarImage%2Fcar.png&w=1920&q=75" alt="Truck">
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Form & Service Section -->
+    <section id="report" class="report-section">
+        <div class="container report-container">
+            <div class="service-info animate__animated animate__zoomIn">
+                <h3>Clear View Inspection Service</h3>
+                <p>We ensure your car is in perfect condition.</p>
+                <img src="https://www.truekinspection.com/_next/image?url=%2FcarImage%2F4.png&w=1200&q=75" alt="Porsche">
+            </div>
+            <div class="report-form-wrapper animate__animated animate__fadeInUp">
+                <h2 class="animate__animated animate__fadeInDown">Get Your Report now</h2>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vin">Car VIN Number</label>
+                        <input type="text" id="vin" name="vin" pattern="^[A-Za-z0-9]{17}$" title="VIN must be exactly 17 alpha-numeric characters" required>
+                    </div>
+                    <button type="submit" class="btn btn-submit animate__animated animate__pulse animate__infinite">Submit</button>
+                </form>
+                
+                <!-- Payment Section (Hidden initially) -->
+                <div id="paymentSection" class="hidden">
+                    <h3>Complete Your Order</h3>
+                    <p>Order Number: <span id="displayOrderNum"></span></p>
+                    <p>Total: $49.00</p>
+                    <div id="paypal-button-container"></div>
+                </div>
+                
+                <!-- Success Message (Hidden initially) -->
+                <div id="successMessage" class="hidden">
+                    <h3>Payment Successful!</h3>
+                    <p>Thank you. Your report is being generated and will be sent to your email.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Service -->
+    <section class="global-service">
+        <div class="container">
+            <h2 class="animate__animated animate__fadeInDown">Where We Provide Service</h2>
+            <p class="animate__animated animate__fadeInUp">Serving Customers Across the World</p>
+            <div class="flags-grid">
+                <div class="flag-item animate__animated animate__zoomIn animate__delay-1s"><img src="https://www.truekinspection.com/_next/image?url=%2Fflags%2Ffrance.gif&w=3840&q=75" alt="France"><p>France</p></div>
+                <div class="flag-item animate__animated animate__zoomIn animate__delay-1s"><img src="https://www.truekinspection.com/_next/image?url=%2Fflags%2Fusa.gif&w=3840&q=75" alt="USA"><p>United States</p></div>
+                <div class="flag-item animate__animated animate__zoomIn animate__delay-1s"><img src="https://www.truekinspection.com/_next/image?url=%2Fflags%2Fcanada.gif&w=3840&q=75" alt="Canada"><p>Canada</p></div>
+                <div class="flag-item animate__animated animate__zoomIn animate__delay-1s"><img src="https://www.truekinspection.com/_next/image?url=%2Fflags%2Faustralia.webp&w=3840&q=75" alt="Australia"><p>Australia</p></div>
+                <div class="flag-item animate__animated animate__zoomIn animate__delay-1s"><img src="https://www.truekinspection.com/_next/image?url=%2Fflags%2Fuk.webp&w=3840&q=75" alt="UK"><p>United Kingdom</p></div>
+                <div class="flag-item animate__animated animate__zoomIn animate__delay-1s"><img src="https://www.truekinspection.com/_next/image?url=%2Fflags%2Fnewzealand.webp&w=3840&q=75" alt="NZ"><p>New Zealand</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="about-section" style="padding: 100px 0;">
+        <div class="container about-container" style="display: flex; gap: 40px; align-items: center;">
+            <div class="about-image animate__animated animate__fadeInLeft" style="flex: 1;">
+                <img src="https://www.truekinspection.com/_next/image?url=%2Fimages%2Fabout%2F1.png&w=1200&q=75" alt="About Us">
+            </div>
+            <div class="about-content animate__animated animate__fadeInRight" style="flex: 1;">
+                <h2 class="animate__animated animate__fadeInDown">About Us</h2>
+                <h3 class="animate__animated animate__fadeInDown animate__delay-1s">Your Trusted Car Inspection Experts</h3>
+                <p class="animate__animated animate__fadeInUp animate__delay-1s">Clear View Inspection: Unbiased car inspections for confident decisions. Certified inspectors provide clear, comprehensive evaluations of your vehicle's condition.</p>
+                <p class="animate__animated animate__fadeInUp animate__delay-1s">We assess everything from engine to tires, using advanced tools to find potential problems. Receive a clear report outlining needed repairs or maintenance.</p>
+                <p class="animate__animated animate__fadeInUp animate__delay-1s">Clear View Inspection is committed to integrity and customer satisfaction. Our passionate team provides exceptional service, building trust and exceeding expectations. Choose Clear View for peace of mind.</p>
+                <a href="#report" class="btn btn-primary animate__animated animate__zoomIn animate__delay-2s">Get Your Report</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our History -->
+    <section id="history" class="history-section" style="padding: 100px 0; background: #ffffff; text-align: center;">
+        <div class="container">
+            <h2 class="animate__animated animate__fadeInDown">Our History</h2>
+            <h3 class="animate__animated animate__fadeInDown animate__delay-1s">Our Journey Through Excellence</h3>
+            <p class="animate__animated animate__fadeInUp animate__delay-1s">From humble beginnings to a globally trusted automotive service, Clear View Inspection has grown by prioritizing customer satisfaction and reliable vehicle evaluations.</p>
+            <div class="history-cards" style="display: flex; gap: 25px; margin-top: 40px; flex-wrap: wrap; justify-content: center;">
+                <div class="card animate__animated animate__flipInX animate__delay-1s" style="background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); flex: 1; min-width: 300px; border: 1px solid #e2e8f0; text-align: left;">
+                    <h4>Vision</h4>
+                    <p>To be the leading provider of trusted and accurate automotive information, empowering vehicle owners worldwide.</p>
+                </div>
+                <div class="card animate__animated animate__flipInX animate__delay-1s" style="background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); flex: 1; min-width: 300px; border: 1px solid #e2e8f0; text-align: left;">
+                    <h4>Mission</h4>
+                    <p>To deliver exceptional car inspection services, exceeding customer expectations through expertise, integrity, and transparency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why" class="why-section" style="padding: 100px 0; background: #f8f9fa;">
+        <div class="container why-container" style="display: flex; gap: 40px; align-items: center;">
+            <div class="why-content animate__animated animate__fadeInLeft" style="flex: 1;">
+                <h2 class="animate__animated animate__fadeInDown">WHY CHOOSE US</h2>
+                <h3 class="animate__animated animate__fadeInDown animate__delay-1s">Expertise. Trust. Reliability.</h3>
+                <p class="animate__animated animate__fadeInUp animate__delay-1s">Your Trusted Automotive Partner: Reliable expertise, accurate data, and consistent support for a smooth automotive journey.</p>
+                <div class="feature animate__animated animate__slideInLeft animate__delay-1s" style="margin-top: 20px; text-align: left;">
+                    <h4>Expertise</h4>
+                    <p>Benefit from our knowledgeable team for informed decisions.</p>
+                </div>
+                <div class="feature animate__animated animate__slideInLeft animate__delay-1s" style="margin-top: 15px; text-align: left;">
+                    <h4>Trustworthy Information</h4>
+                    <p>Rely on accurate data for peace of mind.</p>
+                </div>
+                <div class="feature animate__animated animate__slideInLeft animate__delay-1s" style="margin-top: 15px; text-align: left;">
+                    <h4>Dependable Support</h4>
+                    <p>Count on us for consistent, reliable assistance throughout your automotive journey.</p>
+                </div>
+            </div>
+            <div class="why-image animate__animated animate__fadeInRight" style="flex: 1;">
+                <img src="https://www.truekinspection.com/_next/image?url=%2Fimages%2Fwhy%2Fofficer.png&w=1080&q=75" alt="Officer">
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <h2 class="animate__animated animate__fadeInDown">Pricing</h2>
+            <h3 class="animate__animated animate__fadeInDown animate__delay-1s">Clear View Inspection Plan</h3>
+            <p class="animate__animated animate__fadeInUp animate__delay-1s">Choose from our competitively priced plans, designed to fit your budget and meet your automotive needs.</p>
+            <div class="pricing-card animate__animated animate__zoomIn animate__delay-1s">
+                <h4>Our Plan</h4>
+                <div class="price animate__animated animate__heartBeat animate__infinite">$49</div>
+                <ul>
+                    <li>✔️ 1 Vehicle Report</li>
+                    <li>✔️ Vehicle Specification</li>
+                    <li>✔️ DMV Title History</li>
+                    <li>✔️ Safety Recall Status</li>
+                    <li>✔️ Online Listing History</li>
+                    <li>✔️ Junk & Salvage Information</li>
+                    <li>✔️ Accident Information</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us -->
+    <section id="contact" class="contact-section">
+        <div class="container contact-container">
+            <div class="contact-info animate__animated animate__fadeInLeft">
+                <h2 class="animate__animated animate__fadeInDown">Contact Us</h2>
+                <p class="animate__animated animate__fadeInUp">Have questions or need assistance? Contact us today for personalized support and expert guidance on all things automotive.</p>
+                <h3 class="animate__animated animate__fadeInDown animate__delay-1s">Get in Touch</h3>
+                <p class="animate__animated animate__fadeInUp animate__delay-1s">We are here to help you with any queries or support you need regarding our services. Our team responds quickly!</p>
+                <p class="animate__animated animate__fadeInUp animate__delay-1s">Email: <a href="mailto:TrueKinspection@gmail.com">TrueKinspection@gmail.com</a></p>
+            </div>
+            <div class="contact-form-wrapper animate__animated animate__fadeInRight">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="c-firstName">First Name</label>
+                        <input type="text" id="c-firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-lastName">Last Name</label>
+                        <input type="text" id="c-lastName" name="lastName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-email">Email</label>
+                        <input type="email" id="c-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-message">Message</label>
+                        <textarea id="c-message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-submit animate__animated animate__pulse animate__infinite">Submit</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="trust-badges" style="padding: 60px 0; text-align: center; background: #ffffff;">
+        <div class="container">
+            <p class="animate__animated animate__fadeInUp" style="margin-bottom: 30px;">The Clear View Inspection Report includes information gathered from the industry's most known and trustworthy data providers and specialists.</p>
+            <div class="badges-grid" style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+                <img src="https://www.truekinspection.com/_next/image?url=%2Fcompanies%2F1.png&w=384&q=75" alt="NMVTIS" class="animate__animated animate__zoomIn animate__delay-1s" style="height: 40px; width: auto;">
+                <img src="https://www.truekinspection.com/_next/image?url=%2Fcompanies%2F2.png&w=384&q=75" alt="KBB" class="animate__animated animate__zoomIn animate__delay-1s" style="height: 40px; width: auto;">
+                <img src="https://www.truekinspection.com/_next/image?url=%2Fcompanies%2F3.png&w=384&q=75" alt="JD Power" class="animate__animated animate__zoomIn animate__delay-1s" style="height: 40px; width: auto;">
+                <img src="https://www.truekinspection.com/_next/image?url=%2Fcompanies%2F4.png&w=384&q=75" alt="NADA" class="animate__animated animate__zoomIn animate__delay-1s" style="height: 40px; width: auto;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2>Disclaimer</h2>
+            <p>Dear loyal Customers, We are approved licensed resellers of NMVTIS data supplier, and we solely employ SEO and Social Media Marketing to drive visitors to our website by delivering accurate and comprehensive information.</p>
+            <p>&copy; 2024 Clear View Inspection. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+// Initialize EmailJS
+// IMPORTANT: Replace with your actual credentials
+const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
+const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID"; 
+const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+
+(function() {
+    // Check if emailjs is loaded
+    if (typeof emailjs !== 'undefined') {
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+    } else {
+        console.error("EmailJS SDK not loaded");
+    }
+})();
+
+// Order Data Store
+let orderData = {
+    orderNumber: null,
+    firstName: '',
+    lastName: '',
+    email: '',
+    vin: '',
+    amount: '49.00'
+};
+
+// Generate Order Number
+function generateOrderNumber() {
+    // Unique ID based on timestamp and random string
+    const timestamp = Date.now().toString().slice(-6);
+    const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+    return `ORD-${timestamp}-${random}`;
+}
+
+// Handle Order Form Submission
+const orderForm = document.getElementById('orderForm');
+if (orderForm) {
+    orderForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Capture Form Data
+        const vinInput = document.getElementById('vin').value.toUpperCase();
+        
+        // Final JS check for 17 chars and alphanumeric (all chars allowed)
+        const vinRegex = /^[A-Z0-9]{17}$/;
+        if (!vinRegex.test(vinInput)) {
+            alert("Please enter a valid 17-digit VIN number (Alpha-numeric).");
+            return;
+        }
+
+        orderData.firstName = document.getElementById('firstName').value;
+        orderData.lastName = document.getElementById('lastName').value;
+        orderData.email = document.getElementById('email').value;
+        orderData.vin = vinInput;
+        orderData.orderNumber = generateOrderNumber();
+        
+        console.log("Order Generated:", orderData);
+        
+        // Send Initial Email to Owner (Pending Order)
+        sendEmailToOwner("PENDING_ORDER", orderData);
+        
+        // Show Payment Section
+        orderForm.classList.add('hidden');
+        const paymentSection = document.getElementById('paymentSection');
+        paymentSection.classList.remove('hidden');
+        document.getElementById('displayOrderNum').innerText = orderData.orderNumber;
+        
+        // Initialize PayPal Button if not already done
+        renderPayPalButton();
+    });
+}
+
+// PayPal Rendering
+function renderPayPalButton() {
+    const container = document.getElementById('paypal-button-container');
+    if (container.innerHTML !== "") return; // Already rendered
+
+    if (typeof paypal !== 'undefined') {
+        paypal.Buttons({
+            createOrder: function(data, actions) {
+                return actions.order.create({
+                    purchase_units: [{
+                        amount: {
+                            value: orderData.amount
+                        },
+                        description: `Order ${orderData.orderNumber} - VIN: ${orderData.vin}`
+                    }]
+                });
+            },
+            onApprove: function(data, actions) {
+                return actions.order.capture().then(function(details) {
+                    console.log('Transaction completed by ' + details.payer.name.given_name);
+                    handlePaymentSuccess(details);
+                });
+            },
+            onError: function(err) {
+                console.error("PayPal Error:", err);
+                alert("Payment failed. Please try again.");
+            }
+        }).render('#paypal-button-container');
+    } else {
+        container.innerHTML = "<p style='color:red'>PayPal SDK not loaded. Check client ID.</p>";
+    }
+}
+
+// Handle Payment Success
+function handlePaymentSuccess(details) {
+    document.getElementById('paymentSection').classList.add('hidden');
+    document.getElementById('successMessage').classList.remove('hidden');
+    
+    // Send Success Email to Owner
+    sendEmailToOwner("PAYMENT_SUCCESS", orderData, details);
+    
+    // Send Confirmation Email to Client
+    sendEmailToClient(orderData, details);
+}
+
+// Send Email to Owner
+function sendEmailToOwner(status, data, paymentDetails = {}) {
+    if (typeof emailjs === 'undefined') return;
+
+    const templateParams = {
+        type: "OWNER_NOTIFICATION",
+        status: status,
+        order_number: data.orderNumber,
+        customer_name: `${data.firstName} ${data.lastName}`,
+        customer_email: data.email,
+        vin: data.vin,
+        amount: data.amount,
+        message: status === "PAYMENT_SUCCESS" ? "Payment Received via PayPal" : "Form Submitted, Waiting for Payment"
+    };
+
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+        .then(function(response) {
+            console.log('Owner Email SENT!', response.status, response.text);
+        }, function(error) {
+            console.error('Owner Email FAILED...', error);
+        });
+}
+
+// Send Email to Client
+function sendEmailToClient(data, paymentDetails) {
+    if (typeof emailjs === 'undefined') return;
+
+    const templateParams = {
+        type: "CLIENT_RECEIPT",
+        order_number: data.orderNumber,
+        to_name: `${data.firstName} ${data.lastName}`,
+        to_email: data.email,
+        vin: data.vin,
+        amount: data.amount,
+        status: "PAID",
+        message: "Thank you for your order. We are generating your report."
+    };
+
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+        .then(function(response) {
+            console.log('Client Email SENT!', response.status, response.text);
+        }, function(error) {
+            console.error('Client Email FAILED...', error);
+        });
+}
+
+// Contact Form Handler
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const contactData = {
+            firstName: document.getElementById('c-firstName').value,
+            lastName: document.getElementById('c-lastName').value,
+            email: document.getElementById('c-email').value,
+            message: document.getElementById('c-message').value
+        };
+        
+        // Send Contact Email
+        if (typeof emailjs !== 'undefined') {
+            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+                type: "CONTACT_FORM",
+                from_name: `${contactData.firstName} ${contactData.lastName}`,
+                from_email: contactData.email,
+                message: contactData.message
+            }).then(() => {
+                alert("Message Sent! We will contact you shortly.");
+                contactForm.reset();
+            }).catch((err) => {
+                console.error("Contact send failed", err);
+                alert("Failed to send message.");
+            });
+        }
+    });
+}
+    </script>
+</body>
+</html>
